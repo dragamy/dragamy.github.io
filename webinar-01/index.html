@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<!-- Webinar 01 landing page. Text = the approved webinars page (HCP webinars setup doc, approved 10 Dec 2026; preview artifact "Webinars page v1 preview").
+     Changes for GitHub: page title, robots noindex. Form stays in PREVIEW mode until Dr Ahmed says it goes live. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free live webinars for healthcare professionals | Dr. Ahmed Elagamy</title>
+<meta name="description" content="Free live webinars for people who work in healthcare. One hour, every other Friday at 18:00 Cairo, on Google Meet.">
+<meta property="og:title" content="Free live webinars for people who work in healthcare">
+<meta property="og:description" content="One hour, every other Friday at 18:00 Cairo, on Google Meet.">
+<meta name="robots" content="noindex"> <!-- Delete once Dr Ahmed approves this page going public -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700;75,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#141414;--white:#fff;--field:#F3F2EE;--deep:#1F3D34;--night:#0E0E0E;--moss:#5C6B4E;--sage:#8C9A82;--slate:#5E6A58;--ochre:#B96B15;--stone:#6E6E6A;--line:#E2E2DC}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;font-size:17px}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+  .mono{font-family:"IBM Plex Mono",monospace;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+  .hero{background:var(--deep);color:var(--white);position:relative;overflow:hidden}
+  .hero .wrap{padding-top:72px;padding-bottom:80px;position:relative;z-index:1}
+  .rings{position:absolute;right:-180px;top:-120px;width:640px;height:640px;opacity:.22;z-index:0}
+  .hero .mono{color:var(--sage)}
+  .hero h1{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:clamp(40px,6.4vw,76px);line-height:.98;margin:18px 0 22px;max-width:760px;letter-spacing:.005em}
+  .hero p.lead{font-family:"Newsreader",serif;font-size:clamp(19px,2.2vw,23px);line-height:1.5;max-width:620px;color:#E9ECE6;margin:0}
+  .divider{width:72px;height:2px;background:var(--ochre);margin:30px 0}
+  .next{display:grid;grid-template-columns:1.25fr 1fr;gap:0;border:1px solid rgba(255,255,255,.18);max-width:900px}
+  .next > div{padding:26px 28px}
+  .next .when{border-left:1px solid rgba(255,255,255,.18)}
+  .next h2{font-family:"Newsreader",serif;font-weight:400;font-size:28px;line-height:1.25;margin:8px 0 10px}
+  .next .promise{color:#D6DDD3;margin:0}
+  .next .pending{font-style:italic;color:var(--sage)}
+  .when .date{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:700;font-size:34px;line-height:1.05;text-transform:uppercase;margin:8px 0 6px}
+  .when .zones{color:#D6DDD3;margin:0 0 18px}
+  .btn{display:inline-block;background:var(--slate);color:var(--white);text-decoration:none;font-weight:600;padding:13px 26px;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+  .btn:hover{background:var(--moss)}
+  .hero .btn{background:var(--white);color:var(--deep)}
+  .hero .btn:hover{background:var(--field)}
+  section{padding:68px 0;border-bottom:1px solid var(--line)}
+  section h3{font-family:"Archivo",sans-serif;font-stretch:75%;font-weight:800;text-transform:uppercase;font-size:34px;line-height:1.05;margin:10px 0 18px}
+  section .mono{color:var(--stone)}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+  .who li{margin:0 0 8px}
+  .about p{margin:0 0 14px}
+  .serif{font-family:"Newsreader",serif;font-size:21px;line-height:1.5}
+  .reg{background:var(--field)}
+  form{background:var(--white);border:1px solid var(--line);padding:30px;max-width:620px}
+  label{display:block;font-weight:500;font-size:15px;margin:0 0 16px}
+  input[type=text],input[type=email],select,textarea{display:block;width:100%;margin-top:6px;padding:11px 12px;border:1px solid #CFCFC8;font:inherit;font-size:16px;background:var(--white);color:var(--ink)}
+  textarea{resize:vertical}
+  .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
+  .check input{margin-top:5px}
+  .hp{position:absolute;left:-9999px}
+  .small{font-size:14px;color:var(--stone)}
+  #out{margin-top:14px;font-weight:500}
+  .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+  .row:last-child{border-bottom:1px solid var(--line)}
+  .ar{font-family:"IBM Plex Sans Arabic",sans-serif;direction:rtl;text-align:right;font-size:19px}
+  .empty{border:1px dashed #CFCFC8;padding:26px;color:var(--stone);max-width:620px}
+  footer{background:var(--night);color:#BDBDB8;padding:36px 0;font-size:14px}
+  footer a{color:var(--white)}
+  @media (max-width:760px){.next,.cols{grid-template-columns:1fr}.next .when{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.row{grid-template-columns:1fr;gap:4px}.rings{opacity:.12}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="rings" viewBox="0 0 640 640" fill="none" stroke="#8C9A82" stroke-width="1" aria-hidden="true">
+    <circle cx="320" cy="320" r="40"/><circle cx="322" cy="318" r="78"/><circle cx="318" cy="322" r="118"/><circle cx="324" cy="319" r="160"/>
+    <circle cx="319" cy="324" r="204"/><circle cx="322" cy="320" r="250"/><circle cx="320" cy="317" r="298"/>
+  </svg>
+  <div class="wrap">
+    <div class="mono">Webinar 01 &middot; 15.01.2027 &middot; 18:00 Cairo</div>
+    <h1>Free live webinars for people who work in healthcare</h1>
+    <p class="lead">One hour, every other Friday, on Google Meet. One real problem from health economics, HTA or clinical decisions, worked through slowly, with time for your questions.</p>
+    <div class="divider"></div>
+
+    <div class="next">
+      <div>
+        <div class="mono">Next webinar</div>
+        <!-- STATE 1 (until Fri 8 Jan): vote open -->
+        <h2 id="topic">The topic is chosen by your vote</h2>
+        <p class="promise pending" id="promise">Voting closes Wednesday 6 January. The winning topic is announced here on Friday 8 January. You can save your seat now and vote in the form below.</p>
+        <!-- STATE 2 (from Fri 8 Jan): replace the two lines above with the winning title and its promise line -->
+      </div>
+      <div class="when">
+        <div class="mono">When</div>
+        <div class="date">Friday<br>15 January 2027</div>
+        <p class="zones">18:00 Cairo &middot; 19:00 Riyadh &middot; 20:00 Dubai<br>Google Meet &middot; 50 minutes + your questions</p>
+        <a class="btn" href="#register">Save my seat</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap cols">
+    <div class="who">
+      <div class="mono">Who it is for</div>
+      <h3>If cost and value land on your desk</h3>
+      <ul>
+        <li>Market access and medical teams in pharma</li>
+        <li>Ministry and HTA staff</li>
+        <li>Hospital managers and quality leads</li>
+        <li>Physicians and pharmacists who are suddenly asked to talk about cost</li>
+      </ul>
+      <p class="small">Free. Seats on the call are limited.</p>
+    </div>
+    <div class="about">
+      <div class="mono">Who teaches it</div>
+      <h3>Dr. Ahmed Elagamy</h3>
+      <p class="serif">I'm a physician. I spent nine years in emergency medicine, in Egypt and as a consultant emergency physician in Saudi Arabia, then moved into health economics and health technology assessment.</p>
+      <p>I worked in the CEO&rsquo;s technical office at 57357 Children&rsquo;s Cancer Hospital, then headed Medical Technology Planning at Egypt&rsquo;s Unified Procurement Authority, where I led the development of Egypt&rsquo;s first HTA process for innovative medicines and contributed to the national pharmacoeconomic guidelines. I hold the CPHIMS certification in health information systems.</p>
+      <p>In these webinars I teach the way I would want to be taught: one problem, worked through step by step, and time for your questions at the end.</p>
+    </div>
+  </div>
+</section>
+
+<section class="reg" id="register">
+  <div class="wrap">
+    <div class="mono">Registration &middot; Webinar 01</div>
+    <h3>Save your seat</h3>
+    <form id="f" novalidate>
+      <label>First name
+        <input type="text" id="name" maxlength="40" autocomplete="given-name" required>
+      </label>
+      <label>Email
+        <input type="email" id="email" maxlength="120" autocomplete="email" required>
+      </label>
+      <label>Your work
+        <select id="role" required>
+          <option value="">Choose one</option>
+          <option>Pharma: market access or medical</option>
+          <option>Ministry or HTA body</option>
+          <option>Hospital management or quality</option>
+          <option>Physician</option>
+          <option>Pharmacist</option>
+          <option>Other healthcare role</option>
+          <option>Student</option>
+        </select>
+      </label>
+      <label>Where you work
+        <select id="country" required>
+          <option value="">Choose one</option>
+          <option>Egypt</option><option>Saudi Arabia</option><option>United Arab Emirates</option>
+          <option>Another Gulf country</option><option>Somewhere else</option>
+        </select>
+      </label>
+      <!-- Shown only while the vote is open (until Wed 6 Jan) -->
+      <label id="voteBox">Which topic would you choose? (optional)
+        <select id="vote">
+          <option value="">No preference</option>
+          <option value="1">HTA readiness</option>
+          <option value="2">The HTA mindset</option>
+          <option value="3">Healthcare costing basics</option>
+          <option value="4">Health economics: where to start</option>
+          <option value="5">AI and HTA</option>
+        </select>
+      </label>
+      <label>One question you would like me to answer that evening (optional)
+        <textarea id="question" rows="3" maxlength="300"></textarea>
+      </label>
+      <label class="hp" aria-hidden="true">Website <input type="text" id="website" tabindex="-1" autocomplete="off"></label>
+      <label class="check"><input type="checkbox" id="ok">
+        <span>Yes, email me the Meet link, two reminders and the replay. I can stop these emails at any time.</span>
+      </label>
+      <button class="btn" type="submit">Save my seat</button>
+      <div id="out" role="status"></div>
+      <p class="small">Your email is used only for this webinar series and its replay. No one else sees it.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="mono">Coming up</div>
+    <h3>Next dates</h3>
+    <div class="row">
+      <div class="mono">Fri 29.01.2027<br>18:00 Cairo</div>
+      <div>
+        <div class="ar">ويبينار مجاني للأطباء: إزاي تاخد قرار صح وانت تحت ضغط؟</div>
+        <p class="small" style="margin:6px 0 0">In Egyptian Arabic, for doctors. Registration opens after 15 January.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="mono">Fri 12.02.2027<br>18:00 Cairo</div>
+      <div><p style="margin:0">Health economics and HTA, in English. Topic announced after webinar 01.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="mono">Replays</div>
+    <h3>Watch again</h3>
+    <p style="max-width:620px">Every webinar is recorded. The replay goes first, by email, to everyone who registered. Public replays appear here afterwards.</p>
+    <div class="empty">The first replay will be here after Friday 15 January.</div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    Dr. Ahmed Elagamy &middot; <a href="https://dragamy.com/?utm_source=webinars">dragamy.com</a> &middot;
+    Next dates on <a href="https://www.linkedin.com/in/dr-ahmed-elagamy/">LinkedIn</a><br>
+    <span style="color:#8a8a85">Educational sessions for professionals. Not medical advice for individual patients.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var PREVIEW = true; // set to false only after Audience v0.25 (webinar registrations) is live AND Dr Ahmed approves this page going public
+  var URL = 'https://script.google.com/macros/s/AKfycbz-V10-TNLK3qBclHPgAGys3gSLOGvbEOhiA0eyfpsoRRJ1UqifaCbsq9gq9hitezaeqQ/exec';
+  var q = new URLSearchParams(location.search);
+  var src = (q.get('utm_source') || q.get('src') || 'website').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
+  function v(id) { return document.getElementById(id).value.trim(); }
+  function say(m) { document.getElementById('out').textContent = m; }
+  document.getElementById('f').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (!v('name') || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email')) || !v('role') || !v('country')) { say('Please fill in your first name, email, work and country.'); return; }
+    if (!document.getElementById('ok').checked) { say('Please tick the box so I can send you the Meet link.'); return; }
+    var d = {tool: 'webinar', webinar: 'W01', name: v('name'), email: v('email'), role: v('role'), country: v('country'),
+             vote: v('vote'), question: v('question'), website: v('website'), consent: true, src: src};
+    if (PREVIEW) { say('Preview only: nothing was sent.'); return; }
+    say('Saving...');
+    fetch(URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d)})
+      .then(function () { say('Your seat is saved. Check your email for the confirmation, and your spam folder just in case.'); document.getElementById('f').reset(); })
+      .catch(function () { say('Not saved. Please try again, or message me on LinkedIn.'); });
+  });
+})();
+</script>
+</body>
+</html>
