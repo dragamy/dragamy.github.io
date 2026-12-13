@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!-- Webinar 01 landing page. Text = the approved webinars page (HCP webinars setup doc, approved 10 Dec 2026; preview artifact "Webinars page v1 preview").
-     Changes for GitHub: page title, robots noindex. Form stays in PREVIEW mode until Dr Ahmed says it goes live. -->
+     Changes for GitHub: page title. Form live and page indexable since 13 Dec 2026 on Dr Ahmed's ask. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -9,7 +9,6 @@
 <meta name="description" content="Free live webinars for people who work in healthcare. One hour, every other Friday at 18:00 Cairo, on Google Meet.">
 <meta property="og:title" content="Free live webinars for people who work in healthcare">
 <meta property="og:description" content="One hour, every other Friday at 18:00 Cairo, on Google Meet.">
-<meta name="robots" content="noindex"> <!-- Delete once Dr Ahmed approves this page going public -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75,700;75,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
@@ -211,7 +210,7 @@
 
 <script>
 (function () {
-  var PREVIEW = true; // set to false only after Audience v0.25 (webinar registrations) is live AND Dr Ahmed approves this page going public
+  var PREVIEW = false; // live since 13 Dec 2026 (Dr Ahmed asked to switch on); set to true to stop sending
   var URL = 'https://script.google.com/macros/s/AKfycbz-V10-TNLK3qBclHPgAGys3gSLOGvbEOhiA0eyfpsoRRJ1UqifaCbsq9gq9hitezaeqQ/exec';
   var q = new URLSearchParams(location.search);
   var src = (q.get('utm_source') || q.get('src') || 'website').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 30);
@@ -221,8 +220,10 @@
     ev.preventDefault();
     if (!v('name') || !/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('email')) || !v('role') || !v('country')) { say('Please fill in your first name, email, work and country.'); return; }
     if (!document.getElementById('ok').checked) { say('Please tick the box so I can send you the Meet link.'); return; }
-    var d = {tool: 'webinar', webinar: 'W01', name: v('name'), email: v('email'), role: v('role'), country: v('country'),
-             vote: v('vote'), question: v('question'), website: v('website'), consent: true, src: src};
+    function ix(id) { return document.getElementById(id).selectedIndex - 1; } // the web app takes list positions (0 = first real option)
+    var d = {tool: 'webinar', name: v('name'), email: v('email'), work: ix('role'), country: ix('country'),
+             question: v('question'), website: v('website'), consent: true, src: src};
+    if (ix('vote') > -1) d.vote = ix('vote');
     if (PREVIEW) { say('Preview only: nothing was sent.'); return; }
     say('Saving...');
     fetch(URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d)})
