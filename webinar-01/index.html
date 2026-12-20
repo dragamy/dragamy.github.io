@@ -63,6 +63,20 @@
   footer a{color:var(--white)}
   @media (max-width:760px){.next,.cols{grid-template-columns:1fr}.next .when{border-left:0;border-top:1px solid rgba(255,255,255,.18)}.row{grid-template-columns:1fr;gap:4px}.rings{opacity:.12}}
 </style>
+<!-- Meta Pixel (dataset 1684301773181403, ad account 23351720). Added as a draft 20 Dec 2026; not live until approved. -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1684301773181403');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1684301773181403&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -148,6 +162,15 @@
           <option>Another Gulf country</option><option>Somewhere else</option>
         </select>
       </label>
+      <label>Do you decide, or help decide, what your workplace buys? (optional)
+        <select id="buy">
+          <option value="">Choose one</option>
+          <option>I decide</option>
+          <option>I help decide</option>
+          <option>I don't, but I use what is chosen</option>
+          <option>Not working at the moment</option>
+        </select>
+      </label>
       <!-- Shown only while the vote is open (until Wed 6 Jan) -->
       <label id="voteBox">Which topic would you choose? (optional)
         <select id="vote">
@@ -168,7 +191,7 @@
       </label>
       <button class="btn" type="submit">Save my seat</button>
       <div id="out" role="status"></div>
-      <p class="small">Your email is used only for this webinar series and its replay. No one else sees it.</p>
+      <p class="small">Your email is used only for this webinar series and its replay. No one else sees it. This page uses the Meta pixel to measure whether my ads work. It sees that you visited and signed up, not what you typed.</p>
     </form>
   </div>
 </section>
@@ -224,10 +247,15 @@
     var d = {tool: 'webinar', name: v('name'), email: v('email'), work: ix('role'), country: ix('country'),
              question: v('question'), website: v('website'), consent: true, src: src};
     if (ix('vote') > -1) d.vote = ix('vote');
+    if (ix('buy') > -1) d.buy = ix('buy'); // new field; the web app ignores it until the Audience update is ticked
     if (PREVIEW) { say('Preview only: nothing was sent.'); return; }
     say('Saving...');
     fetch(URL, {method: 'POST', mode: 'no-cors', headers: {'Content-Type': 'text/plain;charset=utf-8'}, body: JSON.stringify(d)})
-      .then(function () { say('Your seat is saved. Check your email for the confirmation, and your spam folder just in case.'); document.getElementById('f').reset(); })
+      .then(function () {
+        say('Your seat is saved. Check your email for the confirmation, and your spam folder just in case.');
+        if (window.fbq) { fbq('track', 'Lead'); }
+        document.getElementById('f').reset();
+      })
       .catch(function () { say('Not saved. Please try again, or message me on LinkedIn.'); });
   });
 })();
